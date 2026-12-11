@@ -295,6 +295,7 @@ function render(){
   t.specs.forEach(function(x){ var li = document.createElement("li"); var b = document.createElement("b"); b.textContent = x[0]; li.appendChild(b); li.appendChild(document.createTextNode(x[1])); sp.appendChild(li); });
   $("rowId").style.display = lang === "id" ? "" : "none";
   $("prc").innerHTML = lang === "id" ? '<s>Rp 125.000</s> <b>Rp 75.000</b> <em>(US$ 4)</em>' : '<b>US$ 4</b>';
+  $("payBtn").setAttribute("href", lang === "en" ? "https://payhip.com/b/bKdj8" : "checkout.html");
 
   var ol = $("steps"); ol.innerHTML = "";
   t.steps.forEach(function(s, i){
