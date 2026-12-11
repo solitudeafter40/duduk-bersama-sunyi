@@ -279,6 +279,7 @@ var T = {
 };
 
 var lang = "id";
+try{ var q=new URLSearchParams(location.search).get("lang"); if(q==="en"||q==="id") lang=q; }catch(e){}
 var $ = function(id){ return document.getElementById(id); };
 
 function render(){
