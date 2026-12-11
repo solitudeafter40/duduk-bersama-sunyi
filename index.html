@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duduk Bersama Sunyi</title>
+<meta name="claude:search" content="Landing page dua bahasa (Indonesia dan Inggris) untuk menjual e-book jurnal Duduk Bersama Sunyi (Sitting with Silence) dari akun @solitudeafter40. Pembeli membaca tujuh langkah jurnal, membaca dua edisi: Indonesia (Rp 75.000) dan Inggris (US$ 4), lalu menekan tombol Beli menuju halaman checkout. Tampilan gelap ungu senja, tenang, bergaya editorial.">
+<style>
+/* Plan: dusk-purple night, one warm mauve glow. Serif display on a quiet sans body. Single column, phone first, boldness only in the cover and the title. */
+:root{
+  --bg:#1a1020; --bg2:#211829; --card:#2a2033; --line:#3b2f46;
+  --text:#ece4ee; --muted:#b3a6b8; --glow:#c9a3b4; --glow2:#766172;
+  --display:Arial,Helvetica,sans-serif;
+  --body:Arial,Helvetica,sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-text-size-adjust:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.brand{font-family:var(--display);font-size:20px;letter-spacing:.02em;color:var(--muted)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.langL{font-size:14px;color:var(--muted);text-align:left}
+.lang{flex:none}
+.lang button{background:none;border:0;color:var(--muted);font:600 17px var(--body);padding:11px 22px;min-width:56px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--card);color:var(--text)}
+.hero{position:relative;padding:12px 0 56px;text-align:center;background:radial-gradient(120% 60% at 50% 38%,rgba(118,97,114,.28),transparent 70%)}
+.cover{width:min(86vw,380px);height:auto;margin:18px auto 34px;display:block;border-radius:4px;filter:drop-shadow(0 24px 40px rgba(0,0,0,.55))}
+.cover[hidden]{display:none}
+.eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--glow)}
+.hero h1{font-size:clamp(44px,12vw,64px);margin:12px 0 16px}
+.lede{color:var(--muted);max-width:30em;margin:0 auto 30px}
+.btn{display:inline-block;background:var(--glow);color:#1a1020;font:600 17px var(--body);border:0;border-radius:999px;padding:15px 30px;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{background:#dcb8c8;transform:translateY(-1px)}
+.small{font-size:14px;color:var(--muted);margin-top:14px}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <span class="langL">Pilih bahasa / Choose language</span>
+      <div class="lang" role="group" aria-label="Bahasa / Language">
+        <button type="button" id="l-id" aria-pressed="true">ID</button>
+        <button type="button" id="l-en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+    <img class="cover" id="cover" src="cover-id.jpg" alt="Sampul jurnal" width="641" height="910">
+    <svg class="cover" id="oldcover" hidden viewBox="0 0 300 420" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#251e2f"/><stop offset=".55" stop-color="#342734"/><stop offset="1" stop-color="#1e1223"/>
+        </linearGradient>
+        <radialGradient id="gl" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#b98fa3" stop-opacity=".85"/><stop offset="1" stop-color="#766172" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="300" height="420" rx="6" fill="url(#sky)"/>
+      <ellipse cx="150" cy="262" rx="150" ry="70" fill="url(#gl)"/>
+      <rect y="266" width="300" height="154" fill="#2a1f2c"/>
+      <g stroke="#766172" stroke-opacity=".35" stroke-width="1"><path d="M0 278h300M20 292h260M50 308h200M90 326h120"/></g>
+      <path d="M0 420V352c18-20 38-24 54-14 12-26 36-30 52-12 16-10 30-2 36 12 8 6 10 14 8 62z" fill="#0f0912"/>
+      <path d="M300 420V340c-16-14-34-12-46 4-14-12-34-6-40 12-10 4-14 14-12 64z" fill="#0f0912"/>
+      <text id="cv1" x="150" y="86" text-anchor="middle" fill="#f4eef5" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="500">Duduk Bersama</text>
+      <text id="cv2" x="150" y="124" text-anchor="middle" fill="#f4eef5" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="500">Sunyi</text>
+      <text x="150" y="398" text-anchor="middle" fill="#b3a6b8" font-family="Arial,Helvetica,sans-serif" font-size="10" letter-spacing="3">SOLITUDEAFTER40</text>
+    </svg>
+    <div class="eyebrow" data-i="eyebrow"></div>
+    <h1 data-i="title"></h1>
+    <p class="lede" data-i="lede"></p>
+    <div class="heroprev">
+      <h3 data-i="prevH"></h3>
+      <p class="muted" data-i="prevP"></p>
+      <div class="dls">
+        <a class="btn ghost" id="dlId" href="preview-id.pdf" download data-i="dlId"></a>
+        <a class="btn ghost" id="dlEn" href="preview-en.pdf" download data-i="dlEn"></a>
+      </div>
+    </div>
+    <a class="btn" href="#beli" data-i="cta"></a>
+    <p class="small" data-i="ctaNote"></p>
+  </div>
+</header>
+
+<style>
+.sec{padding:56px 0;border-top:1px solid var(--line)}
+.sec h2{font-size:clamp(30px,8vw,40px);margin-bottom:18px}
+.sec p+p{margin-top:14px}
+.muted{color:var(--muted)}
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:6px 14px;align-items:baseline;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.steps .n{font-family:var(--display);font-size:32px;color:var(--glow);grid-row:span 2;line-height:1}
+.steps h3{font-size:22px}
+.steps p{color:var(--muted);font-size:15.5px;margin:0}
+</style>
+<main>
+<section class="sec">
+  <div class="wrap">
+    <h2 data-i="forH"></h2>
+    <p data-i="forP1"></p>
+    <p class="muted" data-i="forP2"></p>
+  </div>
+</section>
+
+<section class="sec" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2 data-i="stepsH"></h2>
+    <p class="muted" data-i="stepsP"></p>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<style>
+.specs{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px;font-size:16px}
+.specs li{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:13px 16px;color:var(--muted)}
+.specs b{display:block;color:var(--text);font-weight:500;margin-bottom:2px}
+.dls{display:grid;gap:10px;margin-top:20px}
+.btn.ghost{background:none;color:var(--text);border:1px solid var(--glow);text-align:center}
+.btn.ghost:hover{background:var(--card)}
+.heroprev{max-width:400px;margin:0 auto 30px}
+.heroprev h3{font-size:24px}
+.heroprev p{font-size:15px;margin:8px 0 0}
+.heroprev .dls{margin-top:16px}
+</style>
+<section class="sec">
+  <div class="wrap">
+    <h2 data-i="specH"></h2>
+    <ul class="specs" id="specs"></ul>
+  </div>
+</section>
+
+<style>
+.buy{background:radial-gradient(100% 50% at 50% 0,rgba(118,97,114,.22),transparent 70%)}
+.ed{display:grid;gap:10px;margin:24px 0 18px}
+.edrow{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.edrow span{font-size:16px;color:var(--text)}
+.edrow b{font:500 22px var(--display);color:var(--text);white-space:nowrap}
+.pr{text-align:right}.pr s{color:var(--muted);font-size:15px;margin-right:4px}.pr em{font-style:normal;color:var(--muted);font-size:15px}
+.plabel{font-size:14px;color:var(--muted);margin:0}
+.panel{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.panel h3{font-size:24px;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:14px;color:var(--text);background:var(--bg2)}
+.panel .btn{display:block;width:100%;text-align:center}
+.panel .chips{margin:12px 0 10px}
+.pnote{font-size:14px;color:var(--muted);margin:0 0 22px}
+.msg{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);font-size:15px;color:var(--muted)}
+.msg.on{display:block}
+.perks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:8px;font-size:15px;color:var(--muted)}
+.perks li::before{content:"\2022";color:var(--glow);margin-right:10px}
+</style>
+<section class="sec buy" id="beli">
+  <div class="wrap">
+    <h2 data-i="buyH"></h2>
+    <p class="muted" data-i="buyP"></p>
+    <div class="panel">
+      <div class="ed" style="margin-top:0">
+        <div class="edrow" id="rowId"><span data-i="edId"></span></div>
+        <div class="edrow"><span data-i="edEn"></span></div>
+        <div class="edrow"><span data-i="priceL"></span><span class="pr" id="prc"></span></div>
+      </div>
+      <p class="plabel" data-i="payL"></p>
+      <ul class="chips" id="chips"></ul>
+      <p class="pnote" data-i="payNote"></p>
+      <a class="btn" id="payBtn" href="checkout.html" data-i="btn"></a>
+    </div>
+    <ul class="perks" id="perks"></ul>
+  </div>
+</section>
+
+<style>
+.faq details{border-top:1px solid var(--line);padding:16px 0}
+.faq details:last-of-type{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font:500 17px var(--body);list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--glow);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin-top:10px;color:var(--muted);font-size:15.5px}
+</style>
+<section class="sec faq">
+  <div class="wrap">
+    <h2 data-i="faqH"></h2>
+    <div id="faq"></div>
+  </div>
+</section>
+</main>
+
+<style>
+footer{padding:44px 0 56px;text-align:center;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+footer .q{font:italic 400 24px var(--display);color:var(--text);margin-bottom:18px}
+footer a{color:var(--glow)}
+</style>
+<footer>
+  <div class="wrap">
+    <p class="q" data-i="quote"></p>
+    <p>@solitudeafter40</p>
+  </div>
+</footer>
+
+<script>
+var T = {
+  id: {
+    eyebrow:"Jurnal dalam tujuh langkah", title:"Duduk Bersama Sunyi",
+    lede:"Jurnal pelan untuk melewati perpisahan. Tidak ada tuntutan cepat pulih, hanya ruang untuk duduk dengan sunyi sampai ia melunak.",
+    cta:"Atau langsung membeli", ctaNote:"E-book digital (PDF). Rp 75.000 atau US$ 4. E-book dapat diunduh setelah pembayaran berhasil.",
+    forH:"Untuk malam yang terlalu sunyi",
+    forP1:"Jurnal ini untuk Anda yang sedang melewati perpisahan dan ingin memahami diri sendiri tanpa terburu-buru mengisi kekosongan.",
+    forP2:"Ada tujuh langkah. Setiap langkah membawa pertanyaan yang bisa dijawab pelan-pelan, satu malam satu halaman.",
+    stepsH:"Tujuh langkah", stepsP:"Empat belas bab, dijalani satu per satu.", specH:"Isi jurnal", prevH:"Baca dulu, gratis", prevP:"Preview 5 halaman: sampul, daftar isi, cerita dari penulis, contoh Bab 1, dan halaman penutup berisi link untuk mendapatkan versi utuh.", dlId:"Unduh preview Bahasa Indonesia (PDF, 5 halaman)", dlEn:"Unduh preview Bahasa Inggris (PDF, 5 halaman)",
+    specs:[["Format","E-book PDF ukuran A5. Nyaman dibaca di ponsel dan bisa dicetak."],["Halaman","64 halaman (edisi Indonesia) dan 60 halaman (edisi Inggris)."],["Struktur","7 langkah dan 14 bab. Setiap bab punya latihan kecil dan pertanyaan untuk ditulis."],["Juga ada","Surat pembuka, halaman untuk saat malam terasa paling berat, satu sisipan, surat untuk diri sendiri di hari pertama, dan lampiran rujukan."],["Di akhir","Catatan perjalanan Anda sendiri: batas yang tidak lagi Anda tawar, tiga prinsip hidup, dan satu surat untuk diri sendiri."]],
+    buyH:"Dapatkan jurnalnya", buyP:"Tersedia versi bahasa Indonesia dan bahasa Inggris.",
+    priceL:"Harga perkenalan", edId:"Edisi Bahasa Indonesia · 64 halaman", edEn:"Edisi Bahasa Inggris · 60 halaman", payL:"Pilihan pembayaran", payNote:"Pembayaran akan diproses di platform pihak ketiga (Lynk atau Payhip). E-book dapat diunduh setelah pembayaran berhasil.", btn:"Beli", chipsL:["QRIS","E-wallet","Transfer bank","Kartu kredit/debit","PayPal (edisi Inggris)"],
+    faqH:"Pertanyaan yang sering muncul",
+    quote:"Sunyi bukan ruang kosong. Ia ruang yang boleh Anda tempati.",
+    contact:"Ada kendala pembelian? Tulis ke",
+    perks:["Simpan filenya di perangkat Anda setelah mengunduh."],
+    steps:[
+      ["Izinkan rasa sakit hadir","Berhenti berdebat dengan kenyataan."],
+      ["Melepaskan masa lalu","Berhenti mengejar penutup dari luar."],
+      ["Merawat tubuh dan ruang","Ritme harian dan ruang yang jadi milik sendiri."],
+      ["Lembut pada diri sendiri","Menenangkan kritik batin, merawat lewat batas."],
+      ["Bahagia dari dalam","Rumah adalah diri sendiri."],
+      ["Menghidupkan rasa ingin tahu","Hidup ini bukan ruang tunggu."],
+      ["Menjernihkan cara memandang","Kehilangan menjadi kebijaksanaan, lalu kompas."]
+    ],
+    faq:[
+      ["Bagaimana cara membayar?","Tombol Beli membuka halaman checkout. Di sana Anda memilih edisi dan metode pembayaran, termasuk PayPal, QRIS, e-wallet, dan transfer bank."],
+      ["Bagaimana saya menerima jurnalnya?","Jurnal berupa e-book PDF. Anda dapat mengunduhnya setelah pembayaran berhasil."],
+      ["Berapa halaman, dan bisa dicetak?","Edisi Indonesia 64 halaman dan edisi Inggris 60 halaman, dalam PDF ukuran A5. Bisa dibaca di ponsel atau dicetak lalu ditulisi tangan."],
+      ["Bisa melihat isinya dulu?","Bisa. Unduh preview gratis 5 halaman di bagian Baca dulu, gratis."],
+      ["Bagaimana jika unduhan gagal?","Tulis ke solitudeafter40@gmail.com dengan bukti pembayaran, dan filenya akan dikirimkan."],
+      ["Ada edisi bahasa Inggris?","Ada. Judulnya Sitting with Silence. Pilih Edisi Inggris di halaman checkout."],
+      ["Siapa yang menulis?","Solitude40, kreator di balik akun @solitudeafter40. Ia menulis jurnal ini berdasarkan pengalaman pribadinya melewati perpisahan, lalu menyusunnya menjadi tujuh langkah yang bisa dijalani pelan-pelan, satu halaman setiap malam. Jurnal ini tidak menjanjikan cepat pulih. Ia menyediakan ruang yang jujur untuk duduk dengan sunyi. Temui di TikTok: @solitudeafter40, Instagram: @solitudeafter40, atau email: solitudeafter40@gmail.com."]
+    ],
+    cv:["Duduk Bersama","Sunyi"]
+  },
+  en: {
+    eyebrow:"A journal in seven steps", title:"Sitting with Silence",
+    lede:"A slow journal for moving through a separation. No demand to heal on schedule, only room to sit with the quiet until it softens.",
+    cta:"Or buy it now", ctaNote:"Digital e-book (PDF). US$ 4. The e-book can be downloaded once payment succeeds.",
+    forH:"For evenings that are too quiet",
+    forP1:"This journal is for you if you are moving through a separation and want to understand yourself without rushing to fill the emptiness.",
+    forP2:"There are seven steps. Each brings questions you can answer slowly, one page a night.",
+    stepsH:"Seven steps", stepsP:"Fourteen chapters, taken one at a time.", specH:"What is inside", prevH:"Read a sample, free", prevP:"A 5-page preview: the cover, the contents, a story from the author, a sample of Chapter 1, and a closing page with the link to get the full version.", dlId:"Download the Indonesian preview (PDF, 5 pages)", dlEn:"Download the English preview (PDF, 5 pages)",
+    specs:[["Format","PDF e-book in A5 size. Easy to read on a phone, and you can print it."],["Pages","60 pages."],["Structure","7 steps and 14 chapters. Each chapter has a small practice and questions to write about."],["Also included","An opening letter, a page for when the night feels heaviest, one interlude, a letter to yourself on day one, and an appendix of references."],["By the end","A record of your own journey: the boundaries you no longer bargain away, three principles to live by, and a letter to yourself."]],
+    buyH:"Get the journal", buyP:"Available in English.",
+    priceL:"Price", edId:"Indonesian edition · 64 pages", edEn:"English edition · 60 pages", payL:"Payment options", payNote:"Payment will be processed on a third-party platform (Lynk or Payhip). The e-book can be downloaded once payment succeeds.", btn:"Buy", chipsL:["PayPal","Debit/credit card"],
+    faqH:"Common questions",
+    quote:"Silence is not an empty room. It is a room you are allowed to stay in.",
+    contact:"Trouble buying? Write to",
+    perks:["Save the file to your device after downloading."],
+    steps:[
+      ["Let the pain be here","Stop arguing with reality."],
+      ["Letting go of the past","Stop chasing closure from outside."],
+      ["Body and space","Daily rhythm, and a space that is yours."],
+      ["Gentle with yourself","Quiet the inner critic, care through boundaries."],
+      ["Happiness from within","Home is yourself."],
+      ["Rekindled curiosity","This life is not a waiting room."],
+      ["Seeing clearly","Loss becomes wisdom, then a compass."]
+    ],
+    faq:[
+      ["How do I pay?","The Buy button opens the checkout page, where you pay with PayPal or a debit/credit card."],
+      ["How do I receive the journal?","It is a PDF e-book. You can download it once payment succeeds."],
+      ["How many pages, and can I print it?","60 pages, as a PDF in A5 size. Read it on a phone, or print it and write by hand."],
+      ["Can I see inside first?","Yes. Download the free 5-page preview in the Read a sample section."],
+      ["What if the download fails?","Write to solitudeafter40@gmail.com with your payment proof, and the file will be sent to you."],
+      ["Who writes this?","Solitude40, the creator behind @solitudeafter40. They wrote this journal from their own experience of moving through a separation, then shaped it into seven steps you can take slowly, one page a night. The journal does not promise a quick recovery. It offers an honest space to sit with the quiet. Find them on TikTok: @solitudeafter40, Instagram: @solitudeafter40, or by email: solitudeafter40@gmail.com."]
+    ],
+    cv:["Sitting with","Silence"]
+  }
+};
+
+var lang = "id";
+var $ = function(id){ return document.getElementById(id); };
+
+function render(){
+  var t = T[lang];
+  document.documentElement.lang = lang;
+  document.title = t.title;
+  document.querySelectorAll("[data-i]").forEach(function(el){ el.textContent = t[el.getAttribute("data-i")]; });
+  $("l-id").setAttribute("aria-pressed", lang === "id");
+  $("l-en").setAttribute("aria-pressed", lang === "en");
+  $("cover").src = lang === "id" ? "cover-id.jpg" : "cover-en.jpg"; $("cover").alt = t.title;
+  $("dlId").style.display = lang === "id" ? "" : "none";
+  var sp = $("specs"); sp.innerHTML = "";
+  t.specs.forEach(function(x){ var li = document.createElement("li"); var b = document.createElement("b"); b.textContent = x[0]; li.appendChild(b); li.appendChild(document.createTextNode(x[1])); sp.appendChild(li); });
+  $("rowId").style.display = lang === "id" ? "" : "none";
+  $("prc").innerHTML = lang === "id" ? '<s>Rp 125.000</s> <b>Rp 75.000</b> <em>(US$ 4)</em>' : '<b>US$ 4</b>';
+
+  var ol = $("steps"); ol.innerHTML = "";
+  t.steps.forEach(function(s, i){
+    var li = document.createElement("li");
+    li.innerHTML = '<span class="n">' + (i + 1) + '</span><h3></h3><p></p>';
+    li.querySelector("h3").textContent = s[0];
+    li.querySelector("p").textContent = s[1];
+    ol.appendChild(li);
+  });
+
+  var f = $("faq"); f.innerHTML = "";
+  t.faq.forEach(function(q){
+    var d = document.createElement("details");
+    d.innerHTML = "<summary></summary><p></p>";
+    d.querySelector("summary").textContent = q[0];
+    d.querySelector("p").textContent = q[1];
+    f.appendChild(d);
+  });
+
+  var pk = $("perks"); pk.innerHTML = "";
+  t.perks.forEach(function(x){ var li = document.createElement("li"); li.textContent = x; pk.appendChild(li); });
+  var ch = $("chips"); ch.innerHTML = "";
+  t.chipsL.forEach(function(x){ var li = document.createElement("li"); li.textContent = x; ch.appendChild(li); });
+}
+
+$("l-id").onclick = function(){ lang = "id"; render(); };
+$("l-en").onclick = function(){ lang = "en"; render(); };
+["dlId","dlEn"].forEach(function(id){
+  var a = $(id);
+  a.addEventListener("click", function(e){
+    var href = a.getAttribute("href");
+    if (!(window.claude && window.claude.use)) return;
+    e.preventDefault();
+    window.claude.use("downloads").then(function(d){
+      if (!d) { window.open(href, "_blank"); return; }
+      return fetch(href).then(function(r){ return r.blob(); }).then(function(b){ return d.save({filename: href, data: b}); });
+    }).catch(function(){});
+  });
+});
+render();
+</script>
+</body>
+</html>
